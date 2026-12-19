@@ -1,4 +1,4 @@
-# Publishes the web/ folder to GitHub Pages on every push to main.
+# Publishes the web/ folder to GitHub Pages on every push to main (or by hand from the Actions tab).
 name: Deploy web to Pages
 on:
   push:
