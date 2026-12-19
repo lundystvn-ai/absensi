@@ -5,16 +5,19 @@ Handoff for whoever sets this up on the Supabase project "absensi"
 Written 19 Dec 2026.
 
 ## Status (19 Dec 2026)
-Done on project "absensi": migrations 0001-0007 applied, test passed (ALL_TESTS_PASSED),
+Live at https://lundystvn-ai.github.io/absensi/ (repo lundystvn-ai/absensi, GitHub Pages via Actions).
+Done on project "absensi": migrations 0001-0008 applied, test passed (ALL_TESTS_PASSED),
 platform admin = lundystvn@gmail.com, pg_cron + pg_net on, both Edge Functions deployed with
 verify_jwt off, selfie cleanup scheduled and tested (right secret 200, wrong secret 403),
-web/config.js filled in. Still to do: steps 7-9 (Auth URLs, hosting web/, security advisor).
+web/config.js filled in, Auth Site URL + redirect set to the Pages address, Security Advisor:
+0 errors, 28 warnings all intentional (SECURITY DEFINER RPCs that check the caller themselves).
+Still to do: own domain (then update Site URL + redirect URLs), custom SMTP before real customers.
 Fixes made after review: anon could run every public function (0005 now revokes from PUBLIC),
 offline entries with a phone time >30 min off are flagged "cek jam" on the owner board (0003),
 time zone limited to WIB/WITA/WIT (0001), cron secret made and kept in Vault (0007).
 
 ## What's in the folder
-- supabase/migrations/0001..0007: apply in this order (all-migrations.sql = the same seven files joined)
+- supabase/migrations/0001..0008: apply in this order (all-migrations.sql = the same eight files joined)
   - 0001 tables (companies = workspaces, members, branches, shifts, attendance) + Row Level Security
   - 0002 workspace + staff RPCs: create_workspace, add_staff, update_staff, reset_staff_pin, approve_device,
     set_member_active, staff_join / staff_login_check (service role only), invite_info (public)
@@ -25,6 +28,7 @@ time zone limited to WIB/WITA/WIT (0001), cron secret made and kept in Vault (00
   - 0005 anon may only call invite_info
   - 0006 helper functions for deleting selfies after 90 days
   - 0007 cron secret in Vault + daily selfie-cleanup schedule (needs the project URL)
+  - 0008 Security Advisor fixes (search_path on helpers, pg_net in schema extensions)
 - supabase/functions/staff-auth: staff join + sign-in with workspace code, phone, 6-digit PIN (no SMS, no email)
 - supabase/functions/cleanup-selfies: deletes selfie files older than 90 days
 - web/: the installable web app (PWA), plain HTML/JS, no build step
